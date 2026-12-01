@@ -356,6 +356,27 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 .legal{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid #23272a;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem}
 
 
+/* Navigation: aktiver Punkt + Leistungen-Dropdown */
+.nav nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav nav .dd{position:relative;display:flex;align-items:center}
+.nav nav .dd>a{display:inline-flex;align-items:center;gap:.3rem}
+.nav nav .dd>a svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.nav nav .dd:hover>a svg,.nav nav .dd:focus-within>a svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:100%;left:-1.2rem;min-width:260px;padding:.6rem;margin-top:.6rem;background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 50px -30px rgba(0,0,0,.45);display:grid;gap:.1rem;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-.8rem;height:.8rem}
+.nav nav .dd:hover .dd-menu,.nav nav .dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:none}
+.nav nav .dd-menu a{padding:.55rem .8rem;border-radius:10px;font-size:.95rem}
+.nav nav .dd-menu a::after{display:none}
+.nav nav .dd-menu a:hover,.nav nav .dd-menu a[aria-current="page"]{background:var(--concrete);color:var(--ink)}
+.nav nav .dd-menu a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--gold)}
+
+@media (max-width:1020px){
+  .nav nav.open .dd{flex-direction:column;align-items:stretch}
+  .nav nav.open .dd>a svg{display:none}
+  .nav nav.open .dd-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:transparent;padding:0 0 0 1rem;margin:0;min-width:0;gap:0}
+  .nav nav.open .dd-menu a{font-size:1rem;padding:.75rem 0;border-radius:0}
+  .nav nav.open .dd-menu a:hover,.nav nav.open .dd-menu a[aria-current="page"]{background:transparent;box-shadow:none;color:var(--gold-d)}
+}
 .cl{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
 .cl li{display:flex;gap:.9rem;align-items:center}
 .cl .ico{width:44px;height:44px;border-radius:50%;background:rgba(253,179,1,.16);color:var(--gold);display:grid;place-items:center;flex:none;transition:background-color .3s,color .3s}
@@ -422,11 +443,12 @@ footer .cl a{font-weight:600}
     <a href="#top" aria-label="Abbruch Böllinger – zur Startseite"><img class="logo" src="assets/images/logo-boellinger-header.webp" alt="Abbruch Böllinger" width="640" height="386" /></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="mainnav" aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a>
-      <a href="#ueber-uns">Über uns</a>
-      <a href="#arbeiten">Unsere Arbeiten</a>
-      <a href="#ablauf">Ablauf</a>
-      <a href="#einsatzgebiet">Einsatzgebiet</a>
+      <a href="ueber-uns.html">Über uns</a>
+      <div class="dd"><a href="leistungen.html">Leistungen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><div class="dd-menu"><a href="leistungen.html">Alle Leistungen</a><a href="leistung-demontage.html">Demontage</a><a href="leistung-abbruch.html">Abbruch</a><a href="leistung-entruempelung.html">Entrümpelung</a><a href="leistung-entkernung.html">Entkernung &amp; Entsorgung</a><a href="leistung-industriedemontage.html">Industriedemontage</a><a href="leistung-schadstoffdemontage.html">Schadstoffdemontage</a></div></div>
+      <a href="unsere-arbeiten.html">Unsere Arbeiten</a>
+      <a href="faq.html">FAQ</a>
+      <a href="karriere.html">Karriere</a>
+      <a href="kontakt.html">Kontakt</a>
       <a href="#kontakt" class="btn btn--gold" style="min-height:48px;padding:.6rem 1.3rem">Angebot anfragen</a>
     </nav>
   </div>
@@ -464,12 +486,12 @@ footer .cl a{font-weight:600}
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker">Leistungen</span><h2>Was wir für Sie tun</h2><p>Sechs Leistungen, ein Ansprechpartner – von der Planung bis zur Entsorgung.</p></div>
     <div class="cards">
-      <article class="card rv"><figure><img loading="lazy" src="assets/images/service-demontage.jpg" alt="Demontage mit Kran und Leiter an einem Gebäude" /></figure><div class="body"><h3>Demontage</h3><p>Fachgerechter, individuell abgestimmter Rückbau von Bauteilen, Einbauten und Anlagen.</p><a class="more" href="#kontakt" data-pick="demontage">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
-      <article class="card rv" style="--d:.08s"><figure><img loading="lazy" src="assets/images/service-abbruch.jpg" alt="Bagger bei Abbrucharbeiten" /></figure><div class="body"><h3>Abbruch</h3><p>Abbruch von Gebäuden und Gebäudeteilen – nach den örtlichen Gegebenheiten sorgfältig geplant.</p><a class="more" href="#kontakt" data-pick="abbruch">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
-      <article class="card rv" style="--d:.16s"><figure><img loading="lazy" src="assets/images/service-entruempelung.jpg" alt="Entrümpelung mit Bauschutt" /></figure><div class="body"><h3>Entrümpelung</h3><p>Wohnungen, Haushalte und Gewerbeflächen – besenrein übergeben, auf Wunsch mit Container bis 40&nbsp;m³.</p><a class="more" href="#kontakt" data-pick="entruempelung">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
-      <article class="card rv"><figure><img loading="lazy" src="assets/images/service-entkernung.jpg" alt="Entkernung eines Gebäudes mit freigelegten Deckenbalken" /></figure><div class="body"><h3>Entkernung &amp; Entsorgung</h3><p>Rückbau im Gebäudeinneren vor Sanierung, Umbau oder Abbruch – inklusive fachgerechter Entsorgung.</p><a class="more" href="#kontakt" data-pick="entkernung">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
-      <article class="card rv" style="--d:.08s"><figure><img loading="lazy" src="assets/images/service-industrie.jpg" alt="Stahlkonstruktion an einer Gleisanlage" /></figure><div class="body"><h3>Industriedemontage</h3><p>Stahlkonstruktionen, Anlagen und Einbauten fachgerecht zerlegen und abtransportieren.</p><a class="more" href="#kontakt" data-pick="industriedemontage">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
-      <article class="card rv" style="--d:.16s"><figure><img loading="lazy" src="assets/images/g4.jpg" alt="Mitarbeiter in Schutzanzügen bei der Schadstoffdemontage" /></figure><div class="body"><h3>Schadstoffdemontage</h3><p>Künstliche Mineralfasern (z.&nbsp;B. Glaswolle) und Asbest – mit Schutzmaßnahmen und fachgerechter Entsorgung.</p><a class="more" href="#kontakt" data-pick="schadstoffdemontage">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card rv"><figure><img loading="lazy" src="assets/images/service-demontage.jpg" alt="Demontage mit Kran und Leiter an einem Gebäude" /></figure><div class="body"><h3><a href="leistung-demontage.html" style="text-decoration:none">Demontage</a></h3><p>Fachgerechter, individuell abgestimmter Rückbau von Bauteilen, Einbauten und Anlagen.</p><a class="more" href="#kontakt" data-pick="demontage">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card rv" style="--d:.08s"><figure><img loading="lazy" src="assets/images/service-abbruch.jpg" alt="Bagger bei Abbrucharbeiten" /></figure><div class="body"><h3><a href="leistung-abbruch.html" style="text-decoration:none">Abbruch</a></h3><p>Abbruch von Gebäuden und Gebäudeteilen – nach den örtlichen Gegebenheiten sorgfältig geplant.</p><a class="more" href="#kontakt" data-pick="abbruch">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card rv" style="--d:.16s"><figure><img loading="lazy" src="assets/images/service-entruempelung.jpg" alt="Entrümpelung mit Bauschutt" /></figure><div class="body"><h3><a href="leistung-entruempelung.html" style="text-decoration:none">Entrümpelung</a></h3><p>Wohnungen, Haushalte und Gewerbeflächen – besenrein übergeben, auf Wunsch mit Container bis 40&nbsp;m³.</p><a class="more" href="#kontakt" data-pick="entruempelung">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card rv"><figure><img loading="lazy" src="assets/images/service-entkernung.jpg" alt="Entkernung eines Gebäudes mit freigelegten Deckenbalken" /></figure><div class="body"><h3><a href="leistung-entkernung.html" style="text-decoration:none">Entkernung &amp; Entsorgung</a></h3><p>Rückbau im Gebäudeinneren vor Sanierung, Umbau oder Abbruch – inklusive fachgerechter Entsorgung.</p><a class="more" href="#kontakt" data-pick="entkernung">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card rv" style="--d:.08s"><figure><img loading="lazy" src="assets/images/service-industrie.jpg" alt="Stahlkonstruktion an einer Gleisanlage" /></figure><div class="body"><h3><a href="leistung-industriedemontage.html" style="text-decoration:none">Industriedemontage</a></h3><p>Stahlkonstruktionen, Anlagen und Einbauten fachgerecht zerlegen und abtransportieren.</p><a class="more" href="#kontakt" data-pick="industriedemontage">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card rv" style="--d:.16s"><figure><img loading="lazy" src="assets/images/g4.jpg" alt="Mitarbeiter in Schutzanzügen bei der Schadstoffdemontage" /></figure><div class="body"><h3><a href="leistung-schadstoffdemontage.html" style="text-decoration:none">Schadstoffdemontage</a></h3><p>Künstliche Mineralfasern (z.&nbsp;B. Glaswolle) und Asbest – mit Schutzmaßnahmen und fachgerechter Entsorgung.</p><a class="more" href="#kontakt" data-pick="schadstoffdemontage">Anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
     </div>
   </div>
 </section>
@@ -671,7 +693,7 @@ footer .cl a{font-weight:600}
 <footer>
   <div class="wrap">
     <div><img src="assets/images/logo-boellinger-footer.webp" alt="Abbruch Böllinger" width="640" height="387" /><p>Demontage, Abbruch, Entrümpelung, Entkernung, Industrie- und Schadstoffdemontage im Umkreis von ca. 50&nbsp;km um Offenbach an der Queich.</p></div>
-    <div><h4>Navigation</h4><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#ueber-uns">Über uns</a></li><li><a href="#arbeiten">Unsere Arbeiten</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#einsatzgebiet">Einsatzgebiet</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+    <div><h4>Navigation</h4><ul><li><a href="leistungen.html">Leistungen</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="unsere-arbeiten.html">Unsere Arbeiten</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#einsatzgebiet">Einsatzgebiet</a></li><li><a href="faq.html">FAQ</a></li><li><a href="karriere.html">Karriere</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
     <div><h4>Kontakt</h4><ul class="cl cl--f">
             <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Telefon</small><a href="tel:+4963489848744">06348 9848744</a></span></li>
             <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span><span><small>Mobil</small><a href="tel:+4917665357084">0176 65357084</a></span></li>
@@ -679,7 +701,7 @@ footer .cl a{font-weight:600}
             <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Adresse</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Im+Schlangengarten+40,+76877+Offenbach+an+der+Queich" target="_blank" rel="noopener">Im Schlangengarten 40<br>76877 Offenbach an der Queich</a></span></li>
           </ul></div>
   </div>
-  <div class="wrap legal"><span>© 2026 Abbruch Böllinger</span><span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span></div>
+  <div class="wrap legal"><span>© 2026 Abbruch Böllinger</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div>
 </footer>
 
 <div class="fab"><a href="tel:+4963489848744" aria-label="Jetzt anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a></div>
