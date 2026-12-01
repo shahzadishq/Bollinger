@@ -360,7 +360,7 @@ footer .cl a{font-weight:600}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
+.js .rv.shown{opacity:1;transform:none}
 
 @media (max-width:1020px){
   .nav nav{display:none}.burger{display:grid;place-items:center}
@@ -559,7 +559,7 @@ details.qa .ans a{color:var(--ink);font-weight:700}
 .js .rv.rv-r{transform:translateX(60px)}
 .js .rv.rv-z{transform:scale(.9)}
 .js .rv.rv-u{transform:translateY(60px)}
-.js .rv.in[class]{opacity:1;transform:none}
+.js .rv.shown[class]{opacity:1;transform:none}
 /* Hero: gestaffelter Auftritt beim Laden */
 .hero-dark .in>*{animation:fadeUp .95s var(--ease) both}
 .hero-dark .in>:nth-child(1){animation-delay:.15s}
