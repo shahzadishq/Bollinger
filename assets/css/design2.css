@@ -121,8 +121,9 @@ section{padding:clamp(3.5rem,7vw,6.5rem) 0}
 .hero h1 .acc{background:linear-gradient(transparent 62%,var(--gold) 62%,var(--gold) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
 /* hero dark */
 .hero-dark{position:relative;background:#0f1011;color:#fff;overflow:hidden;padding:clamp(4rem,9vw,7.5rem) 0}
-.hero-dark .bg{position:absolute;top:0;right:0;bottom:0;height:100%;aspect-ratio:1/1;max-width:70%;background:url(../images/hero-dark-bg.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
-.hero-dark::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,16,17,.6) 0%,rgba(15,16,17,.2) 50%,rgba(15,16,17,0) 70%)}
+.hero-dark .bg{position:absolute;top:0;bottom:0;left:37%;right:auto;height:100%;width:77%;background-position:center 50%;background-size:cover;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.03) 3%,rgba(0,0,0,.1) 6%,rgba(0,0,0,.22) 9.5%,rgba(0,0,0,.38) 13%,rgba(0,0,0,.56) 17%,rgba(0,0,0,.73) 21%,rgba(0,0,0,.87) 25%,rgba(0,0,0,.96) 29%,#000 33%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.03) 3%,rgba(0,0,0,.1) 6%,rgba(0,0,0,.22) 9.5%,rgba(0,0,0,.38) 13%,rgba(0,0,0,.56) 17%,rgba(0,0,0,.73) 21%,rgba(0,0,0,.87) 25%,rgba(0,0,0,.96) 29%,#000 33%)}
+.hero-dark::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,16,17,.92) 0%,rgba(15,16,17,.9) 40%,rgba(15,16,17,.8) 47%,rgba(15,16,17,.6) 52%,rgba(15,16,17,.36) 56%,rgba(15,16,17,.15) 60%,rgba(15,16,17,.04) 63%,rgba(15,16,17,0) 66%)}
+@media (min-width:1021px) and (max-width:1279px){.hero-dark .bg{left:48%;width:74%}.hero-dark::after{background:linear-gradient(90deg,rgba(15,16,17,.92) 0%,rgba(15,16,17,.9) 52%,rgba(15,16,17,.75) 60%,rgba(15,16,17,.45) 65%,rgba(15,16,17,.18) 69%,rgba(15,16,17,0) 74%)}}
 .hero-dark .wrap{position:relative;z-index:1}
 .hero-dark .in{max-width:720px}
 .hero-dark .kicker{color:#cfcfc9}
