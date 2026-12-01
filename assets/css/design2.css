@@ -494,7 +494,8 @@ details.qa summary i::after{transform:rotate(90deg);transition:transform .35s va
 details.qa[open] summary i{background:var(--gold);border-color:var(--gold)}
 details.qa[open] summary i::after{transform:rotate(0)}
 details.qa summary:hover i{border-color:var(--gold)}
-details.qa .ans{padding:0 3.2rem 1.4rem 3rem;color:var(--grey);animation:fin .45s var(--ease)}
+details.qa .ans{padding:0 3.2rem 1.4rem 3rem;color:var(--grey)}
+details.qa[open] .ans{animation:fin .45s var(--ease)}
 details.qa .ans a{color:var(--ink);font-weight:700}
 
 /* Karriere */
@@ -573,3 +574,5 @@ details.qa .ans a{color:var(--ink);font-weight:700}
 @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:620px){.js .rv.rv-l{transform:translateX(-32px)}.js .rv.rv-r{transform:translateX(32px)}}
 @media (prefers-reduced-motion:reduce){.js .rv[class]{opacity:1!important;transform:none!important}}
+
+.tl-step{min-width:0;overflow-wrap:break-word}
