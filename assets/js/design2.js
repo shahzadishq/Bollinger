@@ -24,20 +24,27 @@
     $$('a',mn).forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');burger.setAttribute('aria-expanded','false');});});
   }
 
-  /* Einblenden: Richtung je nach Element + Staffelung, danach Klassen entfernen (Hover-Effekte bleiben intakt) */
+  /* Einblenden: nur Texte, Buttons und Karten – keine Bilder, keine ganzen Abschnitte */
+  $$('.split .duo, .about-media, .area .radar, .sign-pic').forEach(function(e){ e.classList.remove('rv','rv-l','rv-r'); });
   function addRv(sel,cls){ $$(sel).forEach(function(e){ e.classList.add('rv'); if(cls) e.classList.add(cls); }); }
-  addRv('.split .duo, .about-media, .contact .sign, .area .radar, .faq-aside, .pin-head .sec-head','rv-l');
-  addRv('.split .wrap > div.rv:not(.duo), .about .wrap > div:not(.about-media), .contact .fcard, .area .wrap > div:not(.radar), .tl-step, .gal-ctrl','rv-r');
+  function explode(sel,cls,step){ $$(sel).forEach(function(box){ box.classList.remove('rv','rv-l','rv-r','rv-z'); var i=0;
+    Array.prototype.forEach.call(box.children,function(c){ if(c.matches('canvas,.bgfx,.stripe,.hp,noscript,form')) return; c.classList.add('rv'); if(cls) c.classList.add(cls); c.style.setProperty('--d',(i*(step||0.1)).toFixed(2)+'s'); i++; }); }); }
+  explode('.sec-head');
+  explode('.split .wrap > div.rv:not(.duo), .about .wrap > div:not(.about-media), .area .wrap > div:not(.radar):not(.area-bg)','rv-r');
+  explode('.faq-aside','rv-l'); explode('.contact .fcard','rv-r');
+  $$('.contact .sign, .faq-aside .sign').forEach(function(s){ s.classList.remove('rv','rv-l'); });
+  explode('.sign .cl','rv-l',0.08); explode('.sign .in > h3','');
   addRv('.band h2','rv-l'); addRv('.band .cta','rv-r');
-  addRv('.stat','rv-z');
-  addRv('footer .wrap > div, footer .legal, details.qa, .svc-nav a, .filters button');
-  [['.cards',3],['.why',4],['.jobs',3],['.mgrid',3],['.qgroup',12],['.svc-nav',12],['footer .wrap',4],['.filters',12],['.stats .wrap',3],['.gallery',12],['.qcards',4]].forEach(function(g){
-    $$(g[0]).forEach(function(par){ var i=0; Array.prototype.forEach.call(par.children,function(c){ if(!c.classList.contains('rv')) return; c.style.setProperty('--d',((i%g[1])*0.09).toFixed(2)+'s'); i++; }); });
+  addRv('.stat','rv-z'); addRv('.cards > .card, .why > div, .jobs > .job','rv-u');
+  addRv('.tl-step','rv-r');
+  addRv('footer .wrap > div, footer .legal, details.qa, .svc-nav a, .filters button, .mgrid > button, .qcards > *');
+  [['.cards',3],['.why',4],['.jobs',3],['.mgrid',3],['.qgroup',12],['.svc-nav',12],['footer .wrap',4],['.filters',12],['.stats .wrap',3]].forEach(function(g){
+    $$(g[0]).forEach(function(par){ var i=0; Array.prototype.forEach.call(par.children,function(c){ if(!c.classList.contains('rv')) return; c.style.setProperty('--d',((i%g[1])*0.12).toFixed(2)+'s'); i++; }); });
   });
   $$('.tl-step').forEach(function(s,i){ s.style.setProperty('--d',(i*0.12).toFixed(2)+'s'); });
   function count(el){ var to=+el.getAttribute('data-count'); if(reduce){el.textContent=to;return;} var t0=null;
     (function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1400,1), e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e); if(p<1)requestAnimationFrame(step); })(performance.now()); }
-  function settle(el){ var d=parseFloat(el.style.getPropertyValue('--d'))||0; setTimeout(function(){ el.classList.remove('rv','rv-l','rv-r','rv-z','rv-d'); }, (d+1.1)*1000); }
+  function settle(el){ var d=parseFloat(el.style.getPropertyValue('--d'))||0; setTimeout(function(){ el.classList.remove('rv','rv-l','rv-r','rv-z','rv-u'); }, (d+1.1)*1000); }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); $$('[data-count]',e.target).forEach(count); io.unobserve(e.target); settle(e.target); } });
   },{threshold:.08}) : null;

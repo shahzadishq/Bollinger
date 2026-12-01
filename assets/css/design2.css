@@ -8,6 +8,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--ff);font-size:19px;line-height:1.7;color:var(--ink);background:var(--concrete);overflow-x:hidden}
 img{max-width:100%;display:block}
+main,footer{overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{line-height:1.1;margin:0;font-family:var(--fh);font-weight:400;letter-spacing:.01em;text-transform:uppercase}
 legend.fq,footer h4{font-family:var(--fh);font-weight:400;letter-spacing:.02em;text-transform:uppercase}
@@ -333,6 +334,7 @@ section{padding:clamp(3.5rem,7vw,6.5rem) 0}
 
 /* footer */
 footer{background:#0f1112;color:#c4c4be;padding:3.5rem 0 1.5rem;font-size:.98rem}
+footer .wrap.legal{display:flex}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
 footer img{height:110px;width:auto;margin-bottom:1rem}
 footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem}
@@ -556,7 +558,7 @@ details.qa .ans a{color:var(--ink);font-weight:700}
 .js .rv.rv-l{transform:translateX(-60px)}
 .js .rv.rv-r{transform:translateX(60px)}
 .js .rv.rv-z{transform:scale(.9)}
-.js .rv.rv-d{transform:translateY(-30px)}
+.js .rv.rv-u{transform:translateY(60px)}
 .js .rv.in[class]{opacity:1;transform:none}
 /* Hero: gestaffelter Auftritt beim Laden */
 .hero-dark .in>*{animation:fadeUp .95s var(--ease) both}
@@ -565,7 +567,6 @@ details.qa .ans a{color:var(--ink);font-weight:700}
 .hero-dark .in>:nth-child(3){animation-delay:.45s}
 .hero-dark .in>:nth-child(4){animation-delay:.6s}
 .hero-dark .in>:nth-child(5){animation-delay:.72s}
-.hero-dark .bg{animation:heroIn 1.9s var(--ease) both}
 @keyframes heroIn{from{opacity:0;transform:translateX(80px) scale(1.06)}to{opacity:1;transform:none}}
 .hero-dark .kicker::before{animation:growX .8s var(--ease) .5s both;transform-origin:left}
 @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
