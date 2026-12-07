@@ -170,6 +170,8 @@ section{padding:clamp(3.5rem,7vw,6.5rem) 0}
 .card .acts a svg{width:18px;height:18px;flex:none}
 .card .acts .b-more{background:var(--gold);color:var(--ink);border:2px solid var(--gold)}
 .card .acts .b-more:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-2px)}
+.card .acts .b-more svg{transition:transform .25s var(--ease)}
+.card .acts .b-more:hover svg{transform:translateX(4px)}
 .card .acts .b-ask{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .card .acts .b-ask:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 .card a.more{margin-top:auto;padding-top:.6rem;font-weight:700;text-decoration:none;display:inline-flex;gap:.5rem;align-items:center}
