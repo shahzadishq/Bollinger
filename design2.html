@@ -716,9 +716,7 @@ footer .cl a{font-weight:600}
         <div class="done" id="done" tabindex="-1" hidden>
           <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#16181a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
           <h3 id="done-t" style="font-size:1.8rem">Vielen Dank für Ihre Anfrage!</h3>
-          <p>Wir haben Ihnen eine Bestätigung per E-Mail geschickt. In den nächsten 5 Minuten folgt Ihre erste Kostenschätzung als PDF.</p>
-          <a class="btn btn--gold" id="done-termin" href="#kontakt">Besichtigungstermin buchen</a>
-          <p>Oder rufen Sie uns an: <a href="tel:+4963489848744"><strong>06348 9848744</strong></a></p>
+          <p>Ihr E-Mail-Programm öffnet sich mit Ihrer vorbereiteten Anfrage. Bitte senden Sie diese dort ab. Falls sich nichts öffnet, rufen Sie uns an: <a href="tel:+4963489848744"><strong>06348 9848744</strong></a>.</p>
         </div>
         <noscript><p class="ferr">Bitte aktivieren Sie JavaScript oder rufen Sie uns an: 06348 9848744.</p></noscript>
       </form>
@@ -750,9 +748,6 @@ footer .cl a{font-weight:600}
   <button class="n" id="lbN" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
 
-<script src="assets/js/automation-config.js"></script>
-<script src="assets/js/automation-core.js"></script>
-<script src="assets/js/automation-client.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -899,15 +894,11 @@ footer .cl a{font-weight:600}
 
   function send(){
     var v=f.elements; if(v.website.value.trim()) return;
-    function val(k){ var r=f.querySelector('input[name='+k+']:checked'); return r?r.value:''; }
-    var label=$('span',next), old=label.textContent; next.disabled=true; label.textContent='Wird gesendet …'; err.hidden=true;
-    BoeClient.call('submit',{name:v.name.value,email:v.email.value,telefon:v.telefon.value,leistung:val('leistung'),objekt:val('objekt'),flaeche:v.flaeche.value,zeitraum:val('zeitraum'),ort:v.ort.value,nachricht:v.nachricht.value,einwilligung:v.einwilligung.checked,website:v.website.value})
-      .then(function(r){
-        $('#done-t').textContent='Vielen Dank, '+v.name.value.trim()+'!';
-        if(r.termin) $('#done-termin').href=r.termin;
-        $('#fcard').classList.add('is-done'); $('#rail').style.width='100%'; var dn=$('#done'); dn.hidden=false; dn.focus({preventScroll:true}); $('#fcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-      },function(x){ fail(x.message+' Telefonisch erreichen Sie uns unter 06348 9848744.'); })
-      .then(function(){ next.disabled=false; label.textContent=old; });
+    var d={}; fs.forEach(function(s){ var r=checked(s); if(r) d[s.getAttribute('data-key')]=r.getAttribute('data-text'); });
+    var body=['Name: '+v.name.value.trim(),'E-Mail: '+v.email.value.trim(),'Telefon: '+(v.telefon.value.trim()||'Nicht angegeben'),'Leistung: '+(d.leistung||'-'),'Objekt: '+(d.objekt||'-'),'Größe: '+(v.flaeche.value.trim()?v.flaeche.value.trim()+' m²':'-'),'Zeitraum: '+(d.zeitraum||'-'),'Projektstandort: '+v.ort.value.trim(),'','Vorhaben:',v.nachricht.value.trim()].join('\n');
+    var first=v.name.value.trim().split(' ')[0]; if(first) $('#done-t').textContent='Vielen Dank, '+first+'!';
+    $('#fcard').classList.add('is-done'); $('#rail').style.width='100%'; var dn=$('#done'); dn.hidden=false; dn.focus({preventScroll:true});
+    location.href='mailto:markusboellinger@web.de?subject='+encodeURIComponent('Anfrage über die Website – '+(d.leistung||'Abbruch Böllinger'))+'&body='+encodeURIComponent(body);
   }
   showStep(false);
   addEventListener('resize',function(){ showStep(false); });
