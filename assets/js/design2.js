@@ -143,11 +143,16 @@
 
   function send(){
     var v=f.elements; if(v.website.value.trim()) return;
-    var d={}; fs.forEach(function(s){ var r=checked(s); if(r) d[s.getAttribute('data-key')]=r.getAttribute('data-text'); });
-    var body=['Name: '+v.name.value.trim(),'E-Mail: '+v.email.value.trim(),'Telefon: '+(v.telefon.value.trim()||'Nicht angegeben'),'Leistung: '+(d.leistung||'-'),'Objekt: '+(d.objekt||'-'),'Größe: '+(v.flaeche.value.trim()?v.flaeche.value.trim()+' m²':'-'),'Zeitraum: '+(d.zeitraum||'-'),'Projektstandort: '+v.ort.value.trim(),'','Vorhaben:',v.nachricht.value.trim()].join('\n');
-    var first=v.name.value.trim().split(' ')[0]; if(first) $('#done-t').textContent='Vielen Dank, '+first+'!';
-    $('#fcard').classList.add('is-done'); $('#rail').style.width='100%'; var dn=$('#done'); dn.hidden=false; dn.focus({preventScroll:true});
-    location.href='mailto:markusboellinger@web.de?subject='+encodeURIComponent('Anfrage über die Website – '+(d.leistung||'Abbruch Böllinger'))+'&body='+encodeURIComponent(body);
+    function val(k){ var r=f.querySelector('input[name='+k+']:checked'); return r?r.value:''; }
+    var label=$('span',next), old=label.textContent; next.disabled=true; label.textContent='Wird gesendet …'; err.hidden=true;
+    BoeClient.call('submit',{name:v.name.value,email:v.email.value,telefon:v.telefon.value,leistung:val('leistung'),objekt:val('objekt'),flaeche:v.flaeche.value,zeitraum:val('zeitraum'),ort:v.ort.value,nachricht:v.nachricht.value,einwilligung:v.einwilligung.checked,website:v.website.value})
+      .then(function(r){
+        $('#done-t').textContent='Vielen Dank, '+v.name.value.trim()+'!';
+        if(r.termin) $('#done-termin').href=r.termin;
+        $('#done-demo').hidden=!BoeClient.demo;
+        $('#fcard').classList.add('is-done'); $('#rail').style.width='100%'; var dn=$('#done'); dn.hidden=false; dn.focus({preventScroll:true});
+      },function(x){ fail(x.message+' Telefonisch erreichen Sie uns unter 06348 9848744.'); })
+      .then(function(){ next.disabled=false; label.textContent=old; });
   }
   var pre=(location.search.match(/[?&]leistung=([a-z]+)/)||[])[1];
   if(pre){ var pr=$('input[name=leistung][value="'+pre+'"]'); if(pr){ pr.checked=true; cur2=1; } }
