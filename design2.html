@@ -719,7 +719,6 @@ footer .cl a{font-weight:600}
           <p>Wir haben Ihnen eine Bestätigung per E-Mail geschickt. In den nächsten 5 Minuten folgt Ihre erste Kostenschätzung als PDF.</p>
           <a class="btn btn--gold" id="done-termin" href="#kontakt">Besichtigungstermin buchen</a>
           <p>Oder rufen Sie uns an: <a href="tel:+4963489848744"><strong>06348 9848744</strong></a></p>
-          <p id="done-demo" hidden><small>Demo-Modus: Es wurde keine E-Mail versendet. Die Anfrage und beide E-Mails sehen Sie im <a href="dashboard.html">Dashboard</a>.</small></p>
         </div>
         <noscript><p class="ferr">Bitte aktivieren Sie JavaScript oder rufen Sie uns an: 06348 9848744.</p></noscript>
       </form>
@@ -906,7 +905,6 @@ footer .cl a{font-weight:600}
       .then(function(r){
         $('#done-t').textContent='Vielen Dank, '+v.name.value.trim()+'!';
         if(r.termin) $('#done-termin').href=r.termin;
-        $('#done-demo').hidden=!BoeClient.demo;
         $('#fcard').classList.add('is-done'); $('#rail').style.width='100%'; var dn=$('#done'); dn.hidden=false; dn.focus({preventScroll:true}); $('#fcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
       },function(x){ fail(x.message+' Telefonisch erreichen Sie uns unter 06348 9848744.'); })
       .then(function(){ next.disabled=false; label.textContent=old; });
