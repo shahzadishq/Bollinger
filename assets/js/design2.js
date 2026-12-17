@@ -149,7 +149,6 @@
       .then(function(r){
         $('#done-t').textContent='Vielen Dank, '+v.name.value.trim()+'!';
         if(r.termin) $('#done-termin').href=r.termin;
-        $('#done-demo').hidden=!BoeClient.demo;
         $('#fcard').classList.add('is-done'); $('#rail').style.width='100%'; var dn=$('#done'); dn.hidden=false; dn.focus({preventScroll:true}); $('#fcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
       },function(x){ fail(x.message+' Telefonisch erreichen Sie uns unter 06348 9848744.'); })
       .then(function(){ next.disabled=false; label.textContent=old; });
