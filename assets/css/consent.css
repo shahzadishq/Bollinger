@@ -51,3 +51,6 @@
 .boe-map-inner a{color:#fdb301}
 .boe-map-btn{display:inline-flex;align-items:center;gap:.5rem;background:#fdb301;color:#16181a;border:0;border-radius:999px;padding:.9rem 1.4rem;font:800 .95rem/1 "Archivo",system-ui,sans-serif;cursor:pointer}
 .boe-map-btn:hover{background:#d99700}
+/* 19.12.2026: "Nur notwendige" gleichwertig zu "Alle akzeptieren" (VG Hannover 10 A 5385/22) */
+.cc-btn[data-cc="necessary"]{background:#fdb301;border-color:#fdb301;color:#16181a}
+.cc-btn[data-cc="necessary"]:hover,.cc-btn[data-cc="necessary"]:focus-visible{background:#d99700;border-color:#d99700;color:#16181a}
