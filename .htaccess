@@ -25,6 +25,9 @@ RewriteRule ^design2\.html$ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?#]
 RewriteRule ^index\.html$ / [R=301,L]
 
+# Terminseite wird von api.php ausgeliefert
+RewriteRule ^termin\.html$ api.php?page=termin [QSA,L]
+
 # Backup der alten WordPress-Installation und versteckte Dateien sperren
 RewriteRule ^_old_wordpress(/|$) - [F,L]
 RewriteRule (^|/)\.(?!well-known/) - [F,L]

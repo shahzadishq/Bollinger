@@ -586,3 +586,24 @@ details.qa .ans a{color:var(--ink);font-weight:700}
 @media (prefers-reduced-motion:reduce){.js .rv[class]{opacity:1!important;transform:none!important}}
 
 .tl-step{min-width:0;overflow-wrap:break-word}
+
+/* 19.12.2026: Header-Button ohne Unterstrich beim Hover; Zahlen mobil in 2 Spalten */
+.nav nav a.btn::after{display:none}
+@media (max-width:620px){
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stats .stat{padding:1.6rem .8rem;border-right:1px solid #2f3438;border-bottom:1px solid #2f3438}
+  .stats .stat:nth-child(2n){border-right:0}
+  .stats .stat:last-child{border-bottom:0}
+  .stats .stat:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+}
+
+/* 19.12.2026: Mobil-Menü – Leistungen als Akkordeon (standardmäßig zu) */
+.dd-tog{display:none}
+@media (max-width:1020px){
+  .nav nav.open .dd{display:grid;grid-template-columns:1fr auto;align-items:stretch}
+  .nav nav.open .dd-tog{display:grid;place-items:center;width:52px;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;cursor:pointer;padding:0}
+  .nav nav.open .dd-tog svg{width:20px;height:20px;transition:transform .3s var(--ease)}
+  .nav nav.open .dd.is-open .dd-tog svg{transform:rotate(180deg)}
+  .nav nav.open .dd-menu{grid-column:1/-1;display:none}
+  .nav nav.open .dd.is-open .dd-menu{display:grid}
+}

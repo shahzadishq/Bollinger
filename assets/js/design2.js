@@ -177,3 +177,13 @@
   addEventListener('resize',onScroll);
   onScroll();
 })();
+
+/* 19.12.2026: Mobil-Menü – Leistungen auf-/zuklappen */
+(function(){
+  var dd=document.querySelector('#mainnav .dd'); if(!dd||dd.querySelector('.dd-tog')) return;
+  var b=document.createElement('button'); b.type='button'; b.className='dd-tog';
+  b.setAttribute('aria-expanded','false'); b.setAttribute('aria-label','Leistungen aufklappen');
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var a=dd.querySelector(':scope>a'); a.insertAdjacentElement('afterend',b);
+  b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var o=dd.classList.toggle('is-open'); b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',o?'Leistungen zuklappen':'Leistungen aufklappen'); });
+})();
