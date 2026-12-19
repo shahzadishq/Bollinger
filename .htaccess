@@ -1,0 +1,61 @@
+# abbruch-böllinger.de – statische Website
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+AddType text/plain .txt
+AddType application/xml .xml
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS erzwingen
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# www -> ohne www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# alte Adressen
+RewriteRule ^design2\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?#]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Backup der alten WordPress-Installation und versteckte Dateien sperren
+RewriteRule ^_old_wordpress(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+# typische WordPress-Angriffsziele sofort ablehnen
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-admin|wp-content|wp-includes)(/|$) - [G,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+Header always set X-Permitted-Cross-Domain-Policies "none"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://matze-backend.shahzadishaq.workers.dev; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+Header unset X-Powered-By
+Header always unset X-Powered-By
+
+# Caching
+<FilesMatch "\.(woff2|webp|jpg|jpeg|png|svg|ico)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml application/ld+json
+</IfModule>

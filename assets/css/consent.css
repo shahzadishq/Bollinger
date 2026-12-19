@@ -1,0 +1,53 @@
+/* Abbruch Böllinger – Cookie-Banner, Revisit-Button, Karten-Platzhalter */
+.cc{position:fixed;left:0;right:0;bottom:0;z-index:10050;display:flex;justify-content:center;padding:16px;pointer-events:none;opacity:0;transform:translateY(24px);transition:opacity .45s cubic-bezier(.22,.7,.2,1),transform .6s cubic-bezier(.22,.7,.2,1);visibility:hidden}
+.cc.is-open{opacity:1;transform:none;visibility:visible}
+.cc-box{pointer-events:auto;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#16181a;border-radius:18px;border-top:5px solid #fdb301;padding:24px 26px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(22,24,26,.08);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cc-kicker{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#d99700;margin:0 0 6px}
+.cc-title{font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:1.5rem;letter-spacing:.01em;text-transform:uppercase;line-height:1.15;margin:0 0 8px;color:#16181a}
+.cc-text{font-size:.9rem;line-height:1.6;color:#4a4f53;margin:0}
+.cc-text a{color:#16181a;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.cc-panel{margin-top:14px;display:grid;gap:10px}
+.cc-panel[hidden]{display:none}
+.cc-opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#efece6;font-size:.84rem;line-height:1.5;cursor:pointer}
+.cc-opt.is-locked{cursor:default;opacity:.85}
+.cc-opt b{display:block;font-weight:700;color:#16181a}
+.cc-opt span{color:#4a4f53}
+.cc-opt input{margin-top:3px;width:18px;height:18px;accent-color:#d99700;flex:0 0 auto}
+.cc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cc-btn{flex:1 1 160px;min-height:46px;padding:12px 18px;border-radius:999px;border:2px solid #16181a;background:#fff;color:#16181a;font:700 .88rem/1.2 "Archivo",system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cc-btn:hover,.cc-btn:focus-visible{background:#16181a;color:#fff}
+.cc-btn.cc-primary{background:#fdb301;border-color:#fdb301;color:#16181a}
+.cc-btn.cc-primary:hover,.cc-btn.cc-primary:focus-visible{background:#d99700;border-color:#d99700;color:#16181a}
+.cc-btn:focus-visible{outline:3px solid #16181a;outline-offset:2px}
+@media (max-width:520px){.cc{padding:10px}.cc-box{padding:20px 18px 18px;border-radius:14px}.cc-btn{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.cc{transition:none}}
+
+/* runder Cookie-Button unten links, nach einer Auswahl */
+.cc-revisit{position:fixed;left:18px;bottom:18px;z-index:98;display:inline-flex;align-items:center;gap:0;height:46px;min-width:46px;padding:0 11px;border:0;border-radius:999px;background:#16181a;color:#fdb301;box-shadow:0 10px 30px -10px rgba(0,0,0,.5),0 0 0 1px rgba(253,179,1,.35);cursor:pointer;font:700 .8rem/1 "Archivo",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transition:opacity .35s,transform .45s cubic-bezier(.22,.7,.2,1),visibility .35s,background .25s,color .25s,gap .35s}
+.cc-revisit.is-visible{opacity:1;visibility:visible;transform:none}
+.cc-revisit svg{width:24px;height:24px;flex:0 0 24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cc-revisit circle{fill:currentColor;stroke:none}
+.cc-revisit-label{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.22,.7,.2,1)}
+.cc-revisit:hover,.cc-revisit:focus-visible{background:#fdb301;color:#16181a;gap:8px}
+.cc-revisit:hover .cc-revisit-label,.cc-revisit:focus-visible .cc-revisit-label{max-width:200px}
+.cc-revisit:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cc-revisit.is-at-footer{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:520px){.cc-revisit{left:12px;bottom:12px;height:42px;min-width:42px;padding:0 9px}}
+@media (prefers-reduced-motion:reduce){.cc-revisit,.cc-revisit-label{transition:none}}
+@media print{.cc,.cc-revisit{display:none!important}}
+
+/* Link "Cookie-Einstellungen" in der Fußzeile */
+.ftr-cc{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ftr-cc:hover{color:#fdb301}
+
+/* Google-Maps-Platzhalter (Kontaktseite) */
+.map-sec{padding:clamp(3rem,7vw,5rem) 0;background:#efece6}
+.map-sec .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.map-sec h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,2.6rem);margin:.6rem 0 1.2rem;color:#16181a}
+.boe-map{position:relative;border-radius:14px;overflow:hidden;background:#16181a;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.boe-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.boe-map-inner{max-width:520px;padding:2rem}
+.boe-map-inner p{color:#cfcfc9;font-size:.92rem;line-height:1.6;margin:0 0 1.2rem}
+.boe-map-inner a{color:#fdb301}
+.boe-map-btn{display:inline-flex;align-items:center;gap:.5rem;background:#fdb301;color:#16181a;border:0;border-radius:999px;padding:.9rem 1.4rem;font:800 .95rem/1 "Archivo",system-ui,sans-serif;cursor:pointer}
+.boe-map-btn:hover{background:#d99700}

@@ -1,0 +1,54 @@
+# robots.txt – abbruch-böllinger.de
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /termin.html
+Disallow: /_old_wordpress/
+
+# KI-Suchdienste und Assistenten sind ausdrücklich erlaubt
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /termin.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /termin.html
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /termin.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /termin.html
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /termin.html
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /termin.html
+
+Sitemap: https://xn--abbruch-bllinger-uwb.de/sitemap.xml
